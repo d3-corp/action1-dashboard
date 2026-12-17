@@ -6,7 +6,7 @@ Local MCP server for report retrieval/export, asset status, and deployment monit
 
 The confirmed tenant region is **NA-2**, using `https://app.na-2.action1.com/api/3.0`. This supersedes the earlier EU selection. Set the region explicitly; the generic server and launcher defaults remain US.
 
-Run `npm install` (or `pnpm install --frozen-lockfile`) in this directory, then `npm test`. The included pnpm lockfile records the tested dependencies.
+Run `npm ci` in this directory, then `npm test`. `package-lock.json` records the tested dependencies.
 
 Inject `ACTION1_CLIENT_ID` and `ACTION1_CLIENT_SECRET` into the server process through 1Password. The gateway also accepts `CLIENT_ID` and `CLIENT_SECRET`, matching the verified `action1` Developer Environment; the prefixed names take precedence. The 1Password MCP exposes variable names only, and its local environment-file mounting feature supports macOS/Linux, so connecting it on Windows does not inject credentials into the gateway process. Do not paste credentials into MCP configuration or commit an environment file. Supported `ACTION1_BASE_URL` values are `https://app.action1.com/api/3.0` (US), `https://app.eu.action1.com/api/3.0` (EU), `https://app.au.action1.com/api/3.0` (AU), and `https://app.na-2.action1.com/api/3.0` (NA-2). Optional `ACTION1_ORGANIZATION_IDS` is a comma-separated allowlist; omitted means all organizations accessible to the credential. API credential permissions remain authoritative.
 
