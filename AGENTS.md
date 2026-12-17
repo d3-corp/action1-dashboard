@@ -16,7 +16,7 @@ Claude investigates and plans; DeepSeek implements and tests; Codex independentl
 
 Use Node.js 22 or newer; Windows automation requires PowerShell 7. Run commands from the repository root.
 
-- Install: `pnpm install --frozen-lockfile` (tested dependency versions); `npm install` is the documented alternative.
+- Install: `npm ci`. npm is the only package manager and `package-lock.json` the only lockfile; do not add a pnpm or yarn lockfile.
 - Build: none; Node runs the ESM sources directly.
 - Test, all: `npm test` (equivalent to `node --test`).
 - Test, one file: `node --test test/gateway.test.mjs`, `node --test test/dashboard.test.mjs`, or `node --test test/http.test.mjs`.
